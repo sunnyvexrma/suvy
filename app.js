@@ -21,10 +21,10 @@ $('budgetResult').textContent = 'After fixed costs: '+money(budget)+' · After t
 const percentage = state.goal > 0 ? Math.min(100,Math.max(0,state.saved/state.goal*100)) : 0;
 $('progress').value = percentage; $('savingsResult').textContent = state.goal > 0 ? money(state.saved)+' of '+money(state.goal)+' · '+percentage.toFixed(0)+'% complete' : 'Set a goal to see your progress.';
 $('expenseList').replaceChildren();
-if (!state.expenses.length) $('expenseList').textContent = 'No expenses yet.';
+if (!state.expenses.length) { const li = document.createElement('li'); li.textContent = 'No expenses yet.'; $('expenseList').append(li); }
 state.expenses.forEach((e,i) => { const li=document.createElement('li'), details=document.createElement('div'), title=document.createElement('strong'), meta=document.createElement('small'), remove=document.createElement('button'); details.className='details'; title.textContent=e.name+' · '+money(Number(e.amount)); meta.textContent=e.category+' · '+e.date; details.append(title,meta); remove.type='button'; remove.className='secondary'; remove.textContent='Delete'; remove.setAttribute('aria-label','Delete expense '+e.name); remove.onclick=()=>{state.expenses.splice(i,1);save();render();}; li.append(details,remove); $('expenseList').append(li); });
 $('taskList').replaceChildren();
-if (!state.tasks.length) $('taskList').textContent = 'No tasks yet.';
+if (!state.tasks.length) { const li = document.createElement('li'); li.textContent = 'No tasks yet.'; $('taskList').append(li); }
 state.tasks.forEach((t,i) => { const li=document.createElement('li'), box=document.createElement('input'), details=document.createElement('div'), title=document.createElement('strong'), meta=document.createElement('small'), remove=document.createElement('button'); box.type='checkbox'; box.checked=!!t.done; box.setAttribute('aria-label','Mark '+t.name+' complete'); box.onchange=()=>{state.tasks[i].done=box.checked;save();render();}; details.className='details'; title.textContent=t.name; if(t.done) title.style.textDecoration='line-through'; meta.textContent=t.date ? 'Due '+t.date : 'No due date'; details.append(title,meta); remove.type='button'; remove.className='secondary'; remove.textContent='Delete'; remove.setAttribute('aria-label','Delete task '+t.name); remove.onclick=()=>{state.tasks.splice(i,1);save();render();}; li.append(box,details,remove); $('taskList').append(li); });
 }
 $('theme').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';save();render();};
