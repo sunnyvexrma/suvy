@@ -1,0 +1,12 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const f = require('./finance.js');
+const close = (actual, expected, tolerance = 0.001) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} != ${expected}`);
+test('EMI: zero rate and known amortization', () => { assert.deepEqual(f.emi(1200, 0, 12), {payment:100, total:1200, interest:0}); const x = f.emi(100000, 12, 12); close(x.payment, 8884.878868); close(x.total, x.payment * 12); close(x.interest, x.total - 100000); });
+test('SIP: end-of-month contributions, zero and positive rates', () => { assert.deepEqual(f.sip(1000, 0, 12), {invested:12000, total:12000, gain:0}); const x = f.sip(1000, 12, 12); close(x.total, 12682.503013); close(x.gain, x.total - 12000); });
+test('very small rates remain stable', () => { close(f.emi(1200, 1e-10, 12).payment, 100); close(f.sip(1000, 1e-10, 12).total, 12000); });
+test('invalid, fractional and overflow inputs are rejected', () => { for (const fn of [f.emi, f.sip]) { for (const args of [[-1,0,12],[1,-1,12],[1,0,0],[1,0,1.5],[1,0,1201],[NaN,0,12],[1,Infinity,12]]) assert.throws(() => fn(...args), RangeError); } assert.throws(() => f.sip(1e12, 1000, 1200), RangeError); });
+const state = {income:1000,fixed:200,goal:500,saved:100,theme:'light',expenses:[{name:'Tea',amount:20,date:'2026-12-31',category:'Food'}],tasks:[{name:'Study',date:'',done:false}]};
+test('backup round-trip copies data and rejects malformed records', () => { const copy = f.validateBackup(JSON.parse(JSON.stringify({version:1,state}))); assert.deepEqual(copy, state); assert.notStrictEqual(copy.expenses, state.expenses); assert.throws(() => f.validateBackup({version:2,state})); assert.throws(() => f.validateBackup({version:1,state:{...state, expenses:[{...state.expenses[0],date:'2026-02-30'}]}})); assert.throws(() => f.validateBackup({version:1,state:{...state, income:-1}})); });
+test('CSV escapes quotes and spreadsheet formulas', () => { const csv = f.csv([{date:'2026-12-31',name:'=1+1',category:'A,"B"',amount:5}]); assert.ok(csv.startsWith('\uFEFF')); assert.ok(csv.includes("\"'=1+1\"")); assert.ok(csv.includes('"A,""B"""')); });
