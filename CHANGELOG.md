@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-31
+
+Added validated, numerically stable EMI and SIP helpers with automated tests and a GitHub Actions workflow. Added JSON backup/restore, CSV expense export and a monthly category chart.
+
+Added input bounds, live result announcements, a skip link and reduced-motion support. Added a privacy policy, user guide, disclaimer, issue and pull request templates and roadmap.
+
+Existing browser-local storage remains under the suvy.v1 key. Backups are manual; offline installation is not included.
+
 ## 0.1.0 — 2026-12-31
 
 Initial toolkit release: responsive dashboard, budget calculator, expense tracker, EMI and SIP calculators, savings tracker, study planner and Pomodoro timer.
