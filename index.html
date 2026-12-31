@@ -53,4 +53,4 @@ $('pause').onclick=()=>{if(interval===null)return;tick();if(interval!==null){cle
 $('reset').onclick=()=>{clearInterval(interval);interval=null;$('duration').disabled=false;if(!$('duration').reportValidity())return;remaining=value('duration')*60;showClock();$('timerMessage').textContent='Ready to focus.';};
 $('duration').onchange=()=>{if(interval===null && $('duration').checkValidity()){remaining=value('duration')*60;showClock();$('timerMessage').textContent='Ready to focus.';}};
 $('expenseDate').value=today();render();showClock();
-</script></body></html>
+  </script><script src="finance.js"></script><script src="enhancements.js"></script></body></html>
