@@ -4,6 +4,8 @@ Suvy is a lightweight, browser-based toolkit for planning student finances and f
 
 [Open Suvy](https://sunnyvexrma.github.io/suvy/) · [Repository](https://github.com/sunnyvexrma/suvy)
 
+![Suvy dashboard in dark mode](suvy-dashboard.png)
+
 ## Features
 
 The dashboard summarises your monthly budget, current-month expenses, remaining balance and open study tasks. Set income and fixed costs, record dated expenses by category, and track progress toward a savings goal. Explore fixed-rate loan EMI and SIP projections. Plan study tasks and run a focus timer. Switch between light and dark themes on desktop or mobile.
